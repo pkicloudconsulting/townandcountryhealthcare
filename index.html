@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#1c2747">
 <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tc.css?ver=tc-28">
-<link rel="preload" as="image" href="assets/img/hero-1.jpg">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?ver=1">
+<link rel="stylesheet" href="assets/css/tc.css?ver=tc-45">
+<link rel="preload" as="image" href="assets/img/hero-orange.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +50,7 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="assets/img/logo-full.png" alt="Town and Country Healthcare Services" width="1000" height="247"></a>
+    <a class="logo" href="#top"><img src="assets/img/logo-tc2.png?v=3" alt="Town and Country Healthcare Services" width="1370" height="320"></a>
     <nav class="main" id="mainnav" aria-label="Main">
       <ul>
         <li><a href="#about">About Us <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
@@ -96,7 +96,7 @@
 
   <section class="hero" aria-label="Welcome">
     <div class="slides">
-      <div class="slide on"><img src="assets/img/hero-1.jpg" alt="" width="1672" height="941" style="object-position: 70% 0"></div>
+      <div class="slide on"><img src="assets/img/hero-orange.jpg" alt="" width="1448" height="1086" style="object-position: 70% 20%"></div>
       <div class="slide dim"><img src="assets/img/hero-12.jpg" alt="" width="1860" height="845" loading="lazy"></div>
     </div>
     <div class="wrap hero-inner">
@@ -161,25 +161,31 @@
   </section>
 
   <section class="how" id="how">
-    <div class="wrap center">
-      <h2 class="sec-title">How does it work?</h2>
-      <p class="sec-sub">Getting care doesn't have to be complicated</p>
-    </div>
-    <div class="wrap journey reveal">
-      <div class="journey-frame">
-        <video class="journey-video" src="assets/video/care-journey.mp4?v=3" poster="assets/img/care-journey-poster.jpg?v=3" muted loop playsinline preload="metadata" aria-label="Animation showing the four steps: reach out, we call you back, meet your provider, feel better"></video>
-        <button class="journey-toggle" aria-label="Pause video">
-          <svg class="i-pause" width="14" height="14" viewBox="0 0 10 10" fill="currentColor"><rect x="1.5" y="1" width="2.4" height="8"/><rect x="6.1" y="1" width="2.4" height="8"/></svg>
-          <svg class="i-play" width="14" height="14" viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>
-        </button>
+    <div class="wrap how-split">
+      <div class="how-copy reveal">
+        <h2 class="sec-title">How Does It Work?</h2>
+        <p class="how-lead">Getting care doesn't have to be complicated. Our providers offer personalized, evidence based psychiatric care for adults across Virginia, entirely by secure video:</p>
+        <ul class="how-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Reach out.</b> Fill out our short request form or call (703) 589-3024.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>We call you back.</b> We check your insurance and book a time that fits your week.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Meet your provider.</b> A secure video visit from home, Monday to Friday, 8am to 8pm.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Feel better.</b> Leave with a personal plan and regular check ins.</span></li>
+        </ul>
+        <div class="how-btns">
+          <a class="btn btn-brand" href="#request" data-open>Request a Session</a>
+          <a class="btn how-ghost" href="#coverage" data-coverage>Check My Coverage</a>
+        </div>
       </div>
-      
-      <ol class="sr-only">
-        <li>Reach out: fill out our short request form or call us at (703) 589-3024. About 2 minutes.</li>
-        <li>We call you back: we check your insurance and book a time that fits your week. Within 1 business day.</li>
-        <li>Meet your provider: join a secure video visit from home, Monday to Friday, 8am to 8pm.</li>
-        <li>Feel better: leave with a personal plan and regular check ins.</li>
-      </ol>
+      <div class="how-media reveal">
+        <svg class="how-arcs" viewBox="0 0 800 800" fill="none" aria-hidden="true"><path d="M46.2 285.0A372 372 0 0 1 248.7 60.2" stroke="#dbe6f5" stroke-width="30"/><path d="M301.7 97.6A318 318 0 0 1 612.8 163.7" stroke="#123f85" stroke-width="28"/><path d="M676.4 151.1A372 372 0 0 1 771.1 374.1" stroke="#9cc0ec" stroke-width="30"/><path d="M71.1 519.7A350 350 0 0 1 63.6 303.5" stroke="#ef7a12" stroke-width="24"/><path d="M729.0 560.4A366 366 0 0 1 594.0 710.4" stroke="#ef7a12" stroke-width="6"/><path d="M741.5 566.6A380 380 0 0 1 601.4 722.3" stroke="#ef7a12" stroke-width="6"/><path d="M754.1 572.7A394 394 0 0 1 608.8 734.1" stroke="#ef7a12" stroke-width="6"/><path d="M188.4 691.2A360 360 0 0 1 61.7 523.1" stroke="#9cc0ec" stroke-width="6"/><path d="M180.2 702.6A374 374 0 0 1 48.6 527.9" stroke="#9cc0ec" stroke-width="6"/><path d="M171.9 713.9A388 388 0 0 1 35.4 532.7" stroke="#9cc0ec" stroke-width="6"/><path d="M487.7 705.7A318 318 0 0 1 260.6 685.8" stroke="#ffb36b" stroke-width="26"/></svg>
+        <div class="journey-frame">
+          <video class="journey-video" src="assets/video/care-journey.mp4?v=4" poster="assets/img/care-journey-poster.jpg?v=4" muted loop playsinline preload="metadata" aria-label="Animation showing the four steps: reach out, we call you back, meet your provider, feel better"></video>
+          <button class="journey-toggle" aria-label="Pause video">
+            <svg class="i-pause" width="14" height="14" viewBox="0 0 10 10" fill="currentColor"><rect x="1.5" y="1" width="2.4" height="8"/><rect x="6.1" y="1" width="2.4" height="8"/></svg>
+            <svg class="i-play" width="14" height="14" viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -206,20 +212,20 @@
           <span class="label">Medication Management</span>
           <span class="desc">Careful evaluation, prescribing and regular follow up so your treatment stays safe, effective and right for you.</span>
         </a>
-        <a class="card photo reveal" href="#request" data-open data-reason="Stress and Anxiety">
+        <a class="card photo reveal" href="#request" data-open data-reason="OCD">
           <div class="bg"><img src="assets/img/svc-anxiety.jpg?v=4" alt="" width="640" height="656" loading="lazy"></div>
-          <span class="label">Stress and Anxiety</span>
-          <span class="desc">Relief from constant worry, panic and tension, with treatment and tools that help you feel steady again.</span>
+          <span class="label">OCD</span>
+          <span class="desc">Evidence based care for intrusive thoughts and repetitive behaviors, helping you loosen their hold on your day.</span>
         </a>
         <a class="card photo reveal" href="#request" data-open data-reason="Depression">
           <div class="bg"><img src="assets/img/svc-depression.jpg?v=6" alt="" width="600" height="615" loading="lazy"></div>
           <span class="label">Depression</span>
           <span class="desc">Support for low mood, loss of interest and exhaustion, so you can reconnect with the people and things you love.</span>
         </a>
-        <a class="card photo reveal" href="#request" data-open data-reason="OCD">
+        <a class="card photo reveal" href="#request" data-open data-reason="Stress and Anxiety">
           <div class="bg"><img src="assets/img/svc-ocd.jpg?v=7" alt="" width="600" height="615" loading="lazy"></div>
-          <span class="label">OCD</span>
-          <span class="desc">Evidence based care for intrusive thoughts and repetitive behaviors, helping you loosen their hold on your day.</span>
+          <span class="label">Stress and Anxiety</span>
+          <span class="desc">Relief from constant worry, panic and tension, with treatment and tools that help you feel steady again.</span>
         </a>
         <a class="card photo reveal" href="#request" data-open data-reason="Schizophrenia">
           <div class="bg"><img src="assets/img/svc-schizophrenia.jpg?v=3" alt="" width="600" height="615" loading="lazy"></div>
@@ -452,6 +458,6 @@
 <script src="assets/js/main.js?ver=tc-12" defer></script>
 <script src="assets/js/quiz.js?ver=tc-6" defer></script>
 <script src="assets/js/coverage.js?ver=tc-2" defer></script>
-<script src="assets/js/chat.js?ver=tc-3" defer></script>
+<script src="assets/js/chat.js?ver=tc-4" defer></script>
 </body>
 </html>

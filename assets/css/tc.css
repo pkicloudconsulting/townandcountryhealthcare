@@ -713,3 +713,101 @@ body { font-size: 18px; line-height: 1.65; }
   /* Headings breathe less on small screens */
   .sec-title, .mission h2, .why .left h2, .band h2, .about h2, .faq h2 { font-size: 2rem; }
 }
+
+/* How it works on the same soft grey scale as Our Mission and Services; the cream video sits in a framed card */
+.how { background: linear-gradient(180deg, #edf2f6 0%, #f6f7f8 45%, #fdfdfd 100%); }
+.journey-frame { max-width: 1080px; border-radius: 22px; overflow: hidden; background: #fcf7ef; box-shadow: 0 24px 60px rgba(18, 39, 85, .12), 0 0 0 1px rgba(18, 39, 85, .06); }
+.journey-video { -webkit-mask-image: none; mask-image: none; }
+.journey-frame::after { display: none; }
+.journey-toggle { right: 22px; bottom: 22px; }
+@media (max-width: 760px) { .journey-frame { border-radius: 14px; margin: 0 4%; } }
+
+/* How it works: a light blue tint so it reads as its own section between the grey insurance strip and Our Mission */
+.how { background: linear-gradient(180deg, #e4ecf8 0%, #edf2fa 100%); }
+
+/* Insurance logos in full colour */
+.ins-row figure { filter: none; opacity: 1; color: var(--ink); }
+.ins-row figure svg { stroke: var(--brand); }
+
+/* Free quizzes in the blue scale of the theme */
+.quizzes { background: linear-gradient(180deg, #d5e2f4 0%, #c3d5ee 100%); }
+.quizzes .sec-title { color: var(--brand); }
+.quizzes .sec-sub { color: var(--ink); }
+.quiz-card { box-shadow: 0 10px 26px rgba(18, 63, 133, .12); }
+.quiz-card:hover { box-shadow: 0 18px 36px rgba(18, 63, 133, .2); }
+.qz-next { color: var(--brand); }
+
+/* Maya peek: the hello bubble and the label fade in and out on a timer (chat.js) */
+.tcc-label { transition: opacity .35s, transform .35s; }
+.tcc-quiet .tcc-label { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.tcc-tease { transition: opacity .35s, transform .35s; }
+.tcc-tease.out { opacity: 0; transform: translateY(6px); }
+
+/* How it works, laid out like the Child Mind Institute care block: text and checklist left, video right inside coloured arcs */
+.how { padding: 110px 0 120px; overflow: hidden; }
+.how-split { display: grid; grid-template-columns: 1fr 1.08fr; gap: 70px; align-items: center; }
+.how-copy .sec-title { text-align: left; color: var(--ink); margin: 0; }
+.how-lead { font-size: 1.22rem; line-height: 1.6; color: #4a5164; margin: 22px 0 26px; }
+.how-list { list-style: none; margin: 0 0 34px; padding: 0; display: grid; gap: 16px; }
+.how-list li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 1.06rem; line-height: 1.55; color: #4a5164; }
+.how-list li svg { width: 22px; height: 22px; margin-top: 2px; fill: var(--orange); }
+.how-list b { color: var(--ink); font-weight: 600; }
+.how-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.how-btns .btn { min-width: 0; padding: 15px 32px; }
+.how-ghost { background: #fff; color: var(--ink); border-color: #d5dbe4; }
+.how-ghost:hover { border-color: var(--brand); color: var(--brand); }
+.how-media { position: relative; padding: 40px 0; }
+.how-arcs { position: absolute; z-index: 0; left: 50%; top: 50%; width: 128%; height: auto; overflow: visible; transform: translate(-50%, -50%); pointer-events: none; }
+.how-media .journey-frame { position: relative; z-index: 1; max-width: none; margin: 0; border-radius: 22px; overflow: hidden; background: #fcf7ef; box-shadow: 0 24px 60px rgba(18, 39, 85, .16); }
+@media (max-width: 1024px) {
+  .how-split { grid-template-columns: 1fr; gap: 50px; }
+  .how-media { order: -1; padding: 30px 6%; }
+  .how-arcs { width: 112%; }
+}
+@media (max-width: 760px) {
+  .how { padding: 64px 0 60px; }
+  .how-media { padding: 20px 4%; }
+  .how-media .journey-frame { margin: 0; border-radius: 14px; }
+  .how-lead { font-size: 1.08rem; }
+}
+
+/* New logo: blue and orange care icon with the Town and Country wordmark (logo-tc2.png) */
+header.site .logo img { height: 58px !important; width: auto; }
+@media (max-width: 1150px) { header.site .logo img { height: 46px !important; } }
+@media (max-width: 760px) { header.site .logo img { height: 44px !important; } }
+
+/* Alternate the first three sections: hero photo right, How video left, Mission photo right */
+@media (min-width: 1025px) {
+  .how-split { grid-template-columns: 1.08fr 1fr; }
+  .how-split .how-media { order: -1; }
+}
+@media (min-width: 761px) {
+  .mission .wrap { grid-template-columns: 1fr 400px; }
+  .mission .oval { order: 2; }
+}
+@media (min-width: 761px) and (max-width: 1150px) { .mission .wrap { grid-template-columns: 1fr 1fr; } }
+
+/* Thicker navigation bar */
+@media (min-width: 761px) {
+  header.site { border-top: 4px solid var(--orange); box-shadow: 0 8px 28px rgba(18, 39, 85, .10); }
+  header.site .wrap { height: 100px; }
+  header.site .logo img { height: 68px !important; }
+  nav.main a { font-size: 1.08rem; font-weight: 600; padding: 36px 0; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  header.site .wrap { height: 90px; }
+  header.site .logo img { height: 54px !important; }
+}
+
+/* Navecenter style hero: full width photo, brand blue wash from the left, frosted hours card */
+@media (min-width: 761px) {
+  .slide { overflow: hidden; }
+  .slide:first-child img { width: 120%; max-width: none; object-position: 0 18% !important; }
+  .slide:first-child::after { background: linear-gradient(90deg, rgba(10, 31, 75, .72) 0%, rgba(10, 31, 75, .45) 38%, rgba(10, 31, 75, .08) 60%, rgba(10, 31, 75, 0) 72%); }
+  .hours-card.hc { background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .55); }
+  .hours-card.hc .hc-facts { background: rgba(255, 255, 255, .6); }
+}
+
+/* Talkspace style type: Newsreader headings (close to Exposure), Schibsted Grotesk text (close to Oldschool Grotesk) */
+:root { --display: "Newsreader", Georgia, serif; --body: "Schibsted Grotesk", system-ui, sans-serif; }
+h1, h2, h3, .sec-title { font-optical-sizing: auto; letter-spacing: -0.012em; }

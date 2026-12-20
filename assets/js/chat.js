@@ -420,9 +420,21 @@
   root.querySelector('.tcc-x').addEventListener('click', closeChat);
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) closeChat(); });
-  tease.querySelector('.tcc-tease-x').addEventListener('click', function () { tease.hidden = true; state.teased = true; save(); });
+  tease.querySelector('.tcc-tease-x').addEventListener('click', function () { tease.hidden = true; state.teased = true; state.dismissed = true; root.classList.add('tcc-quiet'); save(); });
   tease.querySelector('p').addEventListener('click', openChat);
 
-  // a gentle hello after a short visit, once per session
-  if (!state.teased) setTimeout(function () { if (!state.open && !state.teased) { tease.hidden = false; state.teased = true; save(); } }, 4000);
+  // Peek: the hello bubble and the "Questions? Chat with Maya" pill show for 3 seconds, then hide,
+  // and come back every 60 seconds. Stops once the chat is opened or the hello is dismissed.
+  var SHOW_MS = 3000, EVERY_MS = 60000;
+  root.classList.add('tcc-quiet');
+  function peek() {
+    if (state.open || state.dismissed) return;
+    tease.classList.remove('out'); tease.hidden = false; root.classList.remove('tcc-quiet');
+    setTimeout(function () {
+      if (state.open) return;
+      tease.classList.add('out'); root.classList.add('tcc-quiet');
+      setTimeout(function () { tease.hidden = true; tease.classList.remove('out'); }, 350);
+    }, SHOW_MS);
+  }
+  if (!state.dismissed) setTimeout(function () { peek(); setInterval(peek, EVERY_MS); }, 4000);
 })();
